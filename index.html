@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>赛博心跳：解锁你的命运之影</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <!-- 动态背景 -->
+  <div class="bg-container">
+    <div class="scanline"></div>
+    <div class="glow-spot spot-1"></div>
+    <div class="glow-spot spot-2"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <main id="app">
+    <!-- 1. 开场页 -->
+    <section id="intro-screen" class="screen active">
+      <div class="content-box">
+        <div id="poem-lines" class="poem-lines">
+          <!-- 诗句由 JS 动态生成 -->
+        </div>
+        <div class="action-area hide" id="intro-action">
+          <button id="start-button" class="primary-btn cyber-btn">
+            <span class="btn-text">开启同步</span>
+            <span class="btn-glitch"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 答题页 -->
+    <section id="quiz-screen" class="screen">
+      <div class="topbar">
+        <div class="progress-container">
+          <span id="progress-text">PHASE 01 / 05</span>
+          <div class="progress-bar-wrap">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="quiz-container">
+        <div class="question-header">
+          <h2 id="question-title" class="glitch-text" data-text="">载入中...</h2>
+          <p id="question-desc">正在解析情感协议...</p>
+        </div>
+        
+        <div id="options-list" class="options-grid">
+          <!-- 选项卡片 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 最终展示页 -->
+    <section id="result-screen" class="screen">
+      <div class="result-header">
+        <h1 class="glitch-text" data-text="已同步所有命运之影">已同步所有命运之影</h1>
+        <p>所有被折叠的真心已完全解锁</p>
+      </div>
+      
+      <div id="character-gallery" class="gallery">
+        <!-- 最终图鉴卡片 -->
+      </div>
+
+      <div class="result-actions">
+        <button id="restart-button" class="secondary-btn">重新初始化系统</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 人物解锁弹窗 -->
+  <div id="unlock-modal" class="modal">
+    <div class="modal-overlay"></div>
+    <div class="unlock-card-container">
+      <div class="unlock-card">
+        <div class="card-glow"></div>
+        <div class="card-inner">
+          <div class="unlock-tag">NEW CHARACTER UNLOCKED</div>
+          <div class="char-avatar-box">
+            <div class="avatar-frame"></div>
+            <img id="unlock-avatar" src="" alt="avatar">
+          </div>
+          <div class="char-info">
+            <h3 id="unlock-name"></h3>
+            <div id="unlock-title" class="char-title"></div>
+            <p id="unlock-desc" class="char-desc"></p>
+          </div>
+          <button id="close-modal" class="primary-btn">同步完成</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 音频组件 -->
+  <audio id="bg-music" loop src="./assets/audio/opening.mp3"></audio>
+  <audio id="unlock-sound" src="./assets/audio/unlock.aac"></audio>
+
+  <script src="./data/game-data.js"></script>
+  <script src="./script/app.js"></script>
+</body>
+</html>
